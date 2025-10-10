@@ -51,5 +51,144 @@
     <h2>Your solution for exercise</h2>
 
 </body>
+<body>
 
+<div style="margin: 10px 0;">
+<input id="firstName" type="text" placeholder="Enter first name" aria-label="First name" />
+<input id="lastName" type="text" placeholder="Enter last name" aria-label="Last name" />
+<button id="addBtn" type="button" disabled>Add</button>
+<button id="resetInputBtn" type="button">Reset Input</button>
+<button id="resetTableBtn" type="button">Reset Table</button>
+</div>
+ 
+<table id="nameTable" style="border-collapse: collapse; min-width: 540px;">
+<thead>
+<tr>
+<th style="border:1px solid #333; padding:8px; text-align:left;">First name</th>
+<th style="border:1px solid #333; padding:8px; text-align:left;">Last name</th>
+</tr>
+</thead>
+<tbody id="nameTbody">
+<tr>
+<td style="border:1px solid #333; padding:8px;"></td>
+<td style="border:1px solid #333; padding:8px;"></td>
+</tr>
+<tr>
+<td style="border:1px solid #333; padding:8px;"></td>
+<td style="border:1px solid #333; padding:8px;"></td>
+</tr>
+</tbody>
+</table>
+ 
+  <script>
+
+    const firstNameEl = document.getElementById('firstName');
+
+    const lastNameEl  = document.getElementById('lastName');
+
+    const addBtn      = document.getElementById('addBtn');
+
+    const resetInputBtn = document.getElementById('resetInputBtn');
+
+    const resetTableBtn = document.getElementById('resetTableBtn');
+
+    const tbody       = document.getElementById('nameTbody');
+
+    const backBtn     = document.getElementById('backBtn');
+ 
+    const isValid = () =>
+
+      firstNameEl.value.trim().length > 0 && lastNameEl.value.trim().length > 0;
+ 
+    const updateAddState = () => {
+
+      addBtn.disabled = !isValid();
+
+      addBtn.setAttribute('aria-disabled', String(addBtn.disabled));
+
+    };
+ 
+    const addRow = (first, last) => {
+
+      const tr = document.createElement('tr');
+
+      const td1 = document.createElement('td');
+
+      const td2 = document.createElement('td');
+
+      td1.textContent = first;
+
+      td2.textContent = last;
+
+      td1.style.border = td2.style.border = '1px solid #333';
+
+      td1.style.padding = td2.style.padding = '8px';
+
+      tr.append(td1, td2);
+
+      tbody.appendChild(tr);
+
+    };
+ 
+    const resetInputs = () => {
+
+      firstNameEl.value = '';
+
+      lastNameEl.value = '';
+
+      updateAddState();
+
+      firstNameEl.focus();
+
+    };
+ 
+    const resetTable = () => {
+
+      tbody.innerHTML = '';
+
+      updateAddState();
+
+    };
+
+    addBtn.addEventListener('click', () => {
+
+      const f = firstNameEl.value.trim();
+
+      const l = lastNameEl.value.trim();
+
+      if (!f || !l) return;
+
+      addRow(f, l);
+
+    });
+ 
+    resetInputBtn.addEventListener('click', resetInputs);
+
+    resetTableBtn.addEventListener('click', resetTable);
+ 
+    firstNameEl.addEventListener('input', updateAddState);
+
+    lastNameEl.addEventListener('input', updateAddState);
+
+    [firstNameEl, lastNameEl].forEach(el => {
+
+      el.addEventListener('keydown', (e) => {
+
+        if (e.key === 'Enter' && isValid()) {
+
+          addBtn.click();
+
+        }
+
+      });
+
+    });
+
+    backBtn.addEventListener('click', () => history.back());
+ 
+    updateAddState();
+</script>
+</body>
+
+ 
 </html>
